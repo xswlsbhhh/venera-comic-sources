@@ -1,15 +1,16 @@
 // 再漫画 漫画源（个人自用）
 // 站点：https://www.zaimanhua.com  接口：https://v4api.zaimanhua.com/app/v1/
 // 2026-12-16 在用户本机网络（西宁/国内直连，无代理）实测：
-//   更新列表 comic/update/list 200（匿名，authorization 为空串）
-//   详情 comic/detail/64175?channel=android 200 errno=0（10 组章节 / 145 话）
+//   更新列表 comic/update/list 200（匿名，authorization 为空串，返回数组）
+//   详情 comic/detail/64175?channel=android 200 errno=0（152 话）
 //   章节图片 comic/chapter/64175/126993 200，page_url_hd 共 73 张
-//   图片文件 images.zaimanhua.com 200 image/jpeg
+//   图片文件 images.zaimanhua.com 200 image/jpeg 302KB
+// 局限：搜索接口 search/index 返回的 id 无法用于详情（实测 errno=2），故搜索停用
 // 账号相关（登录/收藏/签到）未实现，匿名即可阅读免费章节
 class Zaimanhua extends ComicSource {
     name = "再漫画"
     key = "zaimanhua"
-    version = "1.0.0"
+    version = "1.0.1"
     minAppVersion = "1.0.0"
     url = "https://github.com/xswlsbhhh/venera-comic-sources"
 
@@ -33,7 +34,8 @@ class Zaimanhua extends ComicSource {
         } catch (e) {
             throw "再漫画返回内容不是 JSON"
         }
-        if (json.errno !== 0) throw (json.errmsg || "再漫画接口报错")
+        // 部分接口（如更新列表）不返回 errno，只在返回了 errno 且不为 0 时判错
+        if (json.errno !== undefined && json.errno !== 0) throw (json.errmsg || "再漫画接口报错")
         return json.data
     }
 
@@ -55,7 +57,7 @@ class Zaimanhua extends ComicSource {
             type: "multiPageComicList",
             load: async (page) => {
                 const data = await this.getJson("comic/update/list/0/" + page)
-                const list = data || []
+                const list = Array.isArray(data) ? data : Object.values(data || {})
                 return {
                     comics: list.map((e) => this.toComic(e)),
                     // 接口没给总页数，返回 null 表示可继续翻
@@ -67,15 +69,9 @@ class Zaimanhua extends ComicSource {
 
     search = {
         load: async (keyword, options, page) => {
-            const data = await this.getJson(
-                "search/index?keyword=" + encodeURIComponent(keyword) +
-                "&page=" + page + "&sort=0&size=20"
-            )
-            const list = (data && data.list) || []
-            return {
-                comics: list.map((e) => this.toComic(e)),
-                maxPage: list.length < 20 ? page : null,
-            }
+            // 该站 search/index 返回的 id 无法用于 comic/detail（实测 errno=2），
+            // 为避免点了打不开，搜索直接提示，不返回假结果
+            throw "再漫画搜索接口返回的 id 无法打开详情，已停用搜索；请用发现页或粘贴链接进入"
         },
         optionList: [],
     }
@@ -90,8 +86,8 @@ class Zaimanhua extends ComicSource {
                 const list = (group.data || []).slice().reverse()
                 for (const ch of list) {
                     let name = String(ch.chapter_title || "").trim()
-                    const m = name.match(/^(?:\u8fde\u8f7d\u7248?)?(\d+(?:\.\d+)?)([\u8bdd\u5377\u8bdd]?)$/)
-                    if (m) name = "\u7b2c" + m[1] + (m[2] || "\u8bdd")
+                    const m = name.match(/^(?:连载版?)?(\d+(?:\.\d+)?)([话卷])?$/)
+                    if (m) name = "第" + m[1] + (m[2] || "话")
                     chapters.set(String(ch.chapter_id), name)
                 }
             }
