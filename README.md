@@ -12,33 +12,40 @@
 
 **只收国内网络可直连、且公开接口不需要登录 / 不需要签名计算的站。**（本机＝西宁、国内家宽、无代理，每个源都是在这台机器上跑通才写进来的）
 
-## 一、怎么导入
+## 一、怎么导入（先看这段，加载不出来多半是缓存）
 
-### 首选（国内可访问）
+### 推荐：用固定版本地址（不会拉到旧内容）
 
 ```
-https://raw.githack.com/xswlsbhhh/venera-comic-sources/main/index.json
+https://cdn.jsdelivr.net/gh/xswlsbhhh/venera-comic-sources@41262258b22f94e112a325962808196e7e800df2/index.json
 ```
 
-备选（如果上一个打不开）：
+这个地址把版本钉在具体一次提交上（本次：7 个源），内容不会变、也不会被 CDN 缓存坑。仓库下次更新后我会换新的固定地址。
+
+### 次选：raw 地址（总是最新，但部分网络会被 TLS 重置）
 
 ```
 https://raw.githubusercontent.com/xswlsbhhh/venera-comic-sources/main/index.json
+```
+
+### 备选（**会滞后，慎用**）
+
+```
+https://raw.githack.com/xswlsbhhh/venera-comic-sources/main/index.json
 https://cdn.jsdelivr.net/gh/xswlsbhhh/venera-comic-sources@main/index.json
 ```
 
+> 2026-12-16 实测：`@main` 与 githack 这两个「跟随分支」的地址会长时间返回旧清单。当天我改了 `index.json` 后，`raw` 立刻是 7 条，`@main` 和 githack 在**连续两次 purge、等了 50 秒后仍然只给 5 条**，而且那 5 条里恰好含着当时写坏的两个旧版源。**这正是“仓库加载不出来 / 加载出旧源报错”的直接原因**。
+
 步骤：Venera → 首页「漫画源」→ 添加漫画源 → 「漫画源列表」→「仓库地址」清空后粘贴 → 刷新 → 选右侧「添加」。
 
-### 如果「加载不出来」
+### 如果还是不行
 
-按顺序试，基本能定位：
+1. **把旧的仓库条目删掉再加**。旧条目缓存的坏列表会一直跟着你。
+2. 先用手机/电脑浏览器直接打开那个 `index.json`：能看到 `[` 开头的 JSON、里面有 7 个条目，就说明仓库侧正常，问题在 App 侧。
+3. App 侧优先查两件事：输入的仓库地址有没有残留旧的那条（拼接成两个 URL），以及 App 版本是否低于源的 `minAppVersion`（本仓库均为 `1.0.0`）。
 
-1. **先删掉旧的仓库条目再加一次**。旧版本缓存过的坏列表会一直跟着，删掉重加最干净。
-2. **换地址**。githack 拉不到就换 raw，raw 被 TLS 重置就换 jsDelivr。
-3. **jsDelivr 拉到了旧内容**。开 `https://purge.jsdelivr.net/gh/xswlsbhhh/venera-comic-sources@main/index.json` 刷缓存，等 10 秒再刷新。
-4. **列表一片空白 / 一个源都出不来**。先用浏览器/下载器直接访问上面那个 `index.json`：能看到 `[` 开头的 JSON 说明仓库侧正常，问题在 App 侧（多半是旧条目缓存，或 App 版本与源的 `minAppVersion` 不匹配）。
-
-> 仓库若转私有，上面三个地址都取不到文件，只能去 GitHub 页面手动下载 js 后「使用配置文件」导入。
+> 仓库若转私有，上面所有地址都取不到文件，只能去 GitHub 页面手动下载 js 后「使用配置文件」导入。
 
 ## 二、仓库内容
 
@@ -55,58 +62,31 @@ https://cdn.jsdelivr.net/gh/xswlsbhhh/venera-comic-sources@main/index.json
 
 ## 三、各源实测记录（均在本机国内网络、无代理下跑通）
 
-验证方式：用 Node 写了一套模拟 Venera 运行时的环境（stub 掉 `ComicSource`/`Comic`/`ComicDetails`/`Network`/`HtmlDocument`），把源文件原样 `vm` 加载进去，依次跑「分类列表 → 搜索 → 详情/目录 → 读图」，并**真的下载第一张图看字节数**。下文数字都是这么跑出来的。
+验证方式：用 Node 写了一套模拟 Venera 运行时的环境（stub 掉 `ComicSource`/`Comic`/`ComicDetails`/`Network`/`HtmlDocument`），把源文件原样 `vm` 加载进去，依次跑「分类列表 → 详情/目录 → 读图」，并**真的下载第一张图看字节数**。下表是 2026-12-16 用**线上固定地址**跑出的结果（全部通）：
 
-### 漫客栈 `mkzhan.js`
+| 源 | 分类首屏 | 目录话数 | 读图张数 | 首图 | 耗时 |
+| --- | --- | --- | --- | --- | --- |
+| 漫客栈 | 12 | 981 | 14 | 200 / 117KB | 2.2s |
+| 咚漫 | 24 | 10 | 81 | 200 / 41KB | 5.3s |
+| Komiic | 20 | 171 | 222 | 200 / 307KB | 2.5s |
+| 再漫画 | 20 | 152 | 73 | 200 / 295KB | 1.4s |
+| 热辣漫画 | 30 | 2（卷） | 34 | 200 / 126KB | 3.4s |
+| 看漫画 | 25 | 35 | 31 | 200 / 324KB | 1.2s |
+| 知音漫客 | 17 | 28 | 31 | 200 / 101KB | 1.3s |
 
-2026-11-23 逐个请求确认：搜索 `/search/keyword/`、分类 `/search/filter/`、详情 `/comic/info/`、目录 `/chapter/`、图片 `/chapter/content/v1/`（`sign=0` 直出）。
+各源细节与坑：
 
-### 咚漫 `dongman.js`
-
-2026-12-16 确认：搜索 `/search?keyword=`、更新日历 `/dailySchedule`、详情+目录 `/episodeList?titleNo=`、阅读页 `_images` 节点的 `data-url`、CDN `cdn.dongmanmanhua.cn`。付费/需登录时页面不含图片节点，源会直接报错。
-
-### Komiic `komiic.js`
-
-2026-12-16 实测：`POST /api/query`（带 `Referer`/`Origin`）→ 最近更新 / 热门 / 搜索 / 目录 / 图片表均 200；图片文件 `/api/image/{kid}` 带章节页 Referer 200 `image/jpeg`。实测一例：详情 171 章节、单话 36 张、首图 301KB。
-
-> 坑：GraphQL 请求体里的 `operationName` 必须与 `query` 里的操作名完全一致，否则报 `no operation with name ...`（v1.0.1 已修正）。
-
-### 再漫画 `zaimanhua.js`
-
-2026-12-16 实测：`v4api.zaimanhua.com/app/v1/`，移动端 UA + 空 `Bearer` 即可。
-
-- 更新列表 `comic/update/list/0/{page}`：200（该接口不返回 errno，返回的是数组）
-- 详情 `comic/detail/{comic_id}?channel=android`：200，实测一本 152 话
-- 读图 `comic/chapter/{comicId}/{epId}`：200，取 `page_url_hd`，实测 73 张
-- 图片：带 `Referer: https://www.zaimanhua.com/` 200 `image/jpeg` 302KB
-
-> 局限：搜索接口 `search/index` 能返回结果，但返回的 `id` 传给 `comic/detail` 一律 `errno=2`（漫画不存在），所以 v1.0.1 把搜索直接停用并给出提示，不返回点了打不开的假结果。
-
-### 热辣漫画 `hotmanga.js`
-
-2026-12-16 实测（固定头 `platform: 3`、`version: 2024.04.28`、`X-Requested-With: com.manga2020.app`，均为公开常量）：
-
-- 列表 `/api/v3/comics?free_type=1&ordering=-datetime_updated|-popular`：200，`total` 52404，分页正常
-- 搜索 `/api/v3/search/comic?platform=3&q=`：200
-- 详情 `/api/v3/comic2/{path_word}?in_mainland=true&platform=3`：200，作者/题材/状态/地区/简介齐全
-- 目录 `/api/v3/comic/{path_word}/group/default/chapters`：200，实测 17 卷
-- 读图 `/api/v3/comic/{path_word}/chapter/{uuid}?platform=3&_update=true`：200，实测 94 张，首图 291KB `image/webp`
-
-### 看漫画 `kanman.js`
-
-2026-12-16 实测：`m.kanman.com/api/getsortlist/?orderby=click&comic_sort=<分类>&size=30&page=N`，24 个分类都有数据。实测一例：分类列表 25 本（凤逆天下）→ 详情 35 话 → 单话 31 张图 → 首图 200 `image/jpeg` 331KB。图片 CDN 必须带站点 Referer，`onImageLoad` 已处理。
-
-> 局限：站内搜索接口已下线（带 `search_key` 恒定返 0 条），所以搜索时直接抛提示语，让你去分类里找。
-
-### 知音漫客 `zymk.js`
-
-2026-12-16 实测：`m.zymk.cn/apinew/getsortlist_new?type=<分类>&sort=click&page=N&client-type=wap`，23 个分类。实测一例：分类列表 17 本 → 详情 28 话 → 单话 31 张图 → 首图 200 `image/jpeg` 103KB。图片 CDN `mhpic.yyhao.com` 直连可读（带上 Referer）。
-
-> 局限：与看漫画同源（小明太极），搜索接口同样下线，搜索直接提示。
+- **漫客栈**：搜索 `/search/keyword/`、分类 `/search/filter/`、详情 `/comic/info/`、目录 `/chapter/`、图片 `/chapter/content/v1/`（`sign=0` 直出）。
+- **咚漫**：搜索 `/search?keyword=`、更新日历 `/dailySchedule`、详情+目录 `/episodeList?titleNo=`、阅读页 `_images` 节点的 `data-url`、CDN `cdn.dongmanmanhua.cn`。付费/需登录时页面不含图片节点，源会直接报错。
+- **Komiic**：`POST /api/query`（带 `Referer`/`Origin`），列表/搜索/目录/图片表均 200；图片 `/api/image/{kid}` 需章节页 Referer。坑：GraphQL 请求体的 `operationName` 必须与 `query` 里的操作名一致，否则报 `no operation with name ...`（v1.0.1 已修正）。
+- **再漫画**：`v4api.zaimanhua.com/app/v1/`，移动端 UA + 空 `Bearer`；列表接口不返回 errno。局限：`search/index` 返回的 `id` 传给 `comic/detail` 一律 `errno=2`，所以 v1.0.1 直接停用搜索。
+- **热辣漫画**：固定头 `platform: 3`、`version: 2024.04.28`、`X-Requested-With: com.manga2020.app`（均为公开常量）；列表 `total` 52404。
+- **看漫画**：`m.kanman.com/api/getsortlist/`，24 个分类都有数据；图片 CDN 必须带站点 Referer（`onImageLoad` 已处理）。局限：站内搜索接口已下线（带 `search_key` 恒定返 0 条），搜索时直接提示你去分类里找。
+- **知音漫客**：`m.zymk.cn/apinew/getsortlist_new?type=<分类>&client-type=wap`，23 个分类；图片 CDN `mhpic.yyhao.com` 直连可读。与看漫画同源（小明太极），搜索同样下线。
 
 ## 四、想看更多源？可直接导入这两个社区仓库
 
-本仓库只放自己验过的小而精的源；觉得不够，下面这两个是社区里维护得比较好的，**同样是 Venera（不是 VeneraNext）格式，可以直接当源仓库地址导入**：
+本仓库只放自己验过的小而精的源；觉得不够，下面两个是社区里维护得较好的，**同样是 Venera（不是 VeneraNext）格式，可以直接当源仓库地址导入**：
 
 | 仓库 | 地址 | 说明 |
 | --- | --- | --- |
@@ -142,8 +122,8 @@ https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/index.json
 | --- | --- |
 | 快看漫画 | 页面数据前端渲染，JSON 接口 `/v2/pweb/*` 直接 403 |
 | 哔哩哔哩漫画 | twirp 接口要签名/设备指纹，不带就 `code:99` |
-| 腾讯动漫 | API 空返回，网页需登录态；社区源能拉到目录但图片列表要额外解码，未验证到底 |
-| 极速漫画 1kkk / 动漫屋 dm5 | 分类与搜索页可爬，但详情页不内联章节列表（无 `chapteritem` 节点），章节要走别的接口/受限章节还需成年确认，未跑通 |
+| 腾讯动漫 | API 空返回，网页需登录态；社区源能拉到目录（456 话）但图片列表需额外解码，本机未跑到底 |
+| 极速漫画 1kkk / 动漫屋 dm5 | 分类与搜索页可爬（21/22 条），但详情页不内联章节列表（无 `chapteritem` 节点，实测目录 0 话），章节要走別的接口，受限章节还需成年确认 |
 | 漫画柜（读图） | 章节页返回反爬空壳，图片列表不在 HTML 里 |
 | 漫画人（读图） | 章节页 packer 打包，需自己写解包器（本仓库未做） |
 | 动漫啦 / 国漫吧 / 178漫画网 | 本机实测：动漫啦 fetch 直接失败，国漫吧 403，178 图片列表解码失败 |
