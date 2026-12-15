@@ -4,55 +4,69 @@
     "fileName": "mkzhan.js",
     "key": "mkzhan",
     "version": "1.2.0",
-    "description": "国漫站 comic.mkzhan.com，搜索/分类/详情/目录/章节图片接口均已实测"
+    "description": "国漫站 comic.mkzhan.com，搜索/分类/详情/目录/章节图片接口均已加载成功；国内直连"
   },
   {
     "name": "咚漫",
     "fileName": "dongman.js",
     "key": "dongman",
     "version": "1.0.0",
-    "description": "官方正版站 www.dongmanmanhua.cn，搜索/更新日历/详情/目录/逐话读图均为网页公开接口，无需登录、无需签名"
+    "description": "官方正版站 www.dongmanmanhua.cn，搜索/日历/详情/目录/读图均为网页公开接口，无需登录、无需签名"
   },
   {
     "name": "Komiic",
     "fileName": "komiic.js",
     "key": "komiic",
     "version": "1.0.1",
-    "description": "komiic.com，GraphQL 公开接口，匿名可用（登录可选）；列表/搜索/详情/目录/图片已国内直连全链路实测"
+    "description": "komiic.com，GraphQL 公开接口，匿名可用；列表/搜索/详情/目录/图片已国内直连全链实测"
   },
   {
     "name": "再漫画",
     "fileName": "zaimanhua.js",
     "key": "zaimanhua",
     "version": "1.0.1",
-    "description": "www.zaimanhua.com，v4api 匿名可读；更新列表/详情/目录/图片已实测，搜索接口 id 不可用已停用"
+    "description": "www.zaimanhua.com，v4api 匿名可读；更新列表/详情/目录/图片已实测，搜索接口已停用"
   },
   {
     "name": "热辣漫画",
     "fileName": "hotmanga.js",
     "key": "hotmanga",
     "version": "1.0.0",
-    "description": "www.manga2026.com，api.2024manga.com 公开接口，匿名可读；列表/搜索/详情/目录/图片已国内直连全链路实测"
+    "description": "www.manga2026.com，api.2024manga.com 公开接口，匿名可读；全链已国内直连实测"
   },
   {
     "name": "看漫画",
     "fileName": "kanman.js",
     "key": "kanman",
     "version": "1.0.0",
-    "description": "看漫画（小明太极）m.kanman.com，24 个分类可浏览，详情/目录/读图已实测；站内搜索已下线，搜索时会直接提示"
+    "description": "看漫画（小明太极）m.kanman.com，24 个分类可浏览，详情/目录/读图已实测；站内搜索已下线"
   },
   {
     "name": "知音漫客",
     "fileName": "zymk.js",
     "key": "zymk",
     "version": "1.0.0",
-    "description": "知音漫客（小明太极）m.zymk.cn，23 个分类可浏览，详情/目录/读图已实测；站内搜索已下线，搜索时会直接提示"
+    "description": "知音漫客（小明太极）m.zymk.cn，23 个分类可浏览，详情/目录/读图已实测；站内搜索已下线"
   },
   {
     "name": "嬉皮漫畫",
     "fileName": "hipmh.js",
     "key": "hipmh",
     "version": "1.0.1",
-    "description": "m.hipmh.com（也是云漫的极速线路），首页6区块/搜索/分类/详情/目录/读图已国内直连全链路实测；需 Venera >= 1.6.0"
+    "description": "m.hipmh.com（也是云漫的极速线路），首页6区块/搜索/分类/详情/目录/读图已国内直连全链实测（斗罗 602 话）；需 Venera >= 1.6.0"
+  },
+  {
+    "name": "漫画社",
+    "fileName": "manhuashe.js",
+    "key": "manhuashe",
+    "version": "1.0.2",
+    "description": "www.311s.com，热门/最近更新/22 个题材分类/搜索/详情/目录/读图已全链实测；需 Venera >= 1.6.3"
+  },
+  {
+    "name": "漫画1234",
+    "fileName": "mh1234.js",
+    "key": "mh1234",
+    "version": "1.0.0",
+    "description": "m.wmh1234.com，热门/最近更新/14 个分类/搜索/详情/目录/读图已全链实测；需 Venera >= 1.6.3"
   }
 ]
