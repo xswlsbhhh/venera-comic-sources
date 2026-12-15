@@ -5,5 +5,12 @@
     "key": "mkzhan",
     "version": "1.2.0",
     "description": "国漫站 comic.mkzhan.com，搜索/分类/详情/目录/章节图片接口均已实测"
+  },
+  {
+    "name": "咚漫",
+    "fileName": "dongman.js",
+    "key": "dongman",
+    "version": "1.0.0",
+    "description": "官方正版站 www.dongmanmanhua.cn，搜索/更新日历/详情/目录/逐话读图均为网页公开接口，无需登录、无需签名，国内可直连"
   }
 ]
