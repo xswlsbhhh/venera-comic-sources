@@ -49,10 +49,10 @@
     "description": "知音漫客（小明太极）m.zymk.cn，23 个分类可浏览，详情/目录/读图已实测；站内搜索已下线，搜索时会直接提示"
   },
   {
-    "name": "漫画之家",
-    "fileName": "manhuazhijia.js",
-    "key": "manhuazhijia",
-    "version": "1.0.0",
-    "description": "www.manhuazhijia.cc，普通 SSR 网页，无需登录/签名；最近更新/排行榜/分类/搜索/详情/读图已国内直连全链路实测"
+    "name": "嬉皮漫畫",
+    "fileName": "hipmh.js",
+    "key": "hipmh",
+    "version": "1.0.1",
+    "description": "m.hipmh.com（也是云漫的极速线路），首页6区块/搜索/分类/详情/目录/读图已国内直连全链路实测；需 Venera >= 1.6.0"
   }
 ]
