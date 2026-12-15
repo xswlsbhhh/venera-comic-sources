@@ -12,5 +12,19 @@
     "key": "dongman",
     "version": "1.0.0",
     "description": "官方正版站 www.dongmanmanhua.cn，搜索/更新日历/详情/目录/逐话读图均为网页公开接口，无需登录、无需签名，国内可直连"
+  },
+  {
+    "name": "Komiic",
+    "fileName": "komiic.js",
+    "key": "komiic",
+    "version": "1.0.0",
+    "description": "komiic.com，GraphQL 公开接口，匿名可用（登录可选）；列表/搜索/详情/目录/图片均已国内直连实测"
+  },
+  {
+    "name": "再漫画",
+    "fileName": "zaimanhua.js",
+    "key": "zaimanhua",
+    "version": "1.0.0",
+    "description": "www.zaimanhua.com，v4api 客户端接口，匿名可读（authorization 可为空）；更新/搜索/详情/目录/图片均已国内直连实测"
   }
 ]
