@@ -33,5 +33,19 @@
     "key": "hotmanga",
     "version": "1.0.0",
     "description": "www.manga2026.com，api.2024manga.com 公开接口，匿名可读；列表/搜索/详情/目录/图片已国内直连全链路实测"
+  },
+  {
+    "name": "看漫画",
+    "fileName": "kanman.js",
+    "key": "kanman",
+    "version": "1.0.0",
+    "description": "看漫画（小明太极）m.kanman.com，24 个分类可浏览，详情/目录/读图已实测；站内搜索已下线，搜索时会直接提示"
+  },
+  {
+    "name": "知音漫客",
+    "fileName": "zymk.js",
+    "key": "zymk",
+    "version": "1.0.0",
+    "description": "知音漫客（小明太极）m.zymk.cn，23 个分类可浏览，详情/目录/读图已实测；站内搜索已下线，搜索时会直接提示"
   }
 ]
