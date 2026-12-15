@@ -11,7 +11,7 @@
     "fileName": "dongman.js",
     "key": "dongman",
     "version": "1.0.0",
-    "description": "官方正版站 www.dongmanmanhua.cn，搜索/更新日历/详情/目录/逐话读图均为网页公开接口，无需登录、无需签名，国内可直连"
+    "description": "官方正版站 www.dongmanmanhua.cn，搜索/更新日历/详情/目录/逐话读图均为网页公开接口，无需登录、无需签名"
   },
   {
     "name": "Komiic",
@@ -24,8 +24,8 @@
     "name": "再漫画",
     "fileName": "zaimanhua.js",
     "key": "zaimanhua",
-    "version": "1.0.0",
-    "description": "www.zaimanhua.com，v4api 客户端接口，匿名可读（authorization 可为空）；更新/搜索/详情/目录/图片已国内直连全链路实测"
+    "version": "1.0.1",
+    "description": "www.zaimanhua.com，v4api 匿名可读；更新列表/详情/目录/图片已实测，搜索接口 id 不可用已停用"
   },
   {
     "name": "热辣漫画",
