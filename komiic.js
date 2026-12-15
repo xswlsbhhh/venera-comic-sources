@@ -4,10 +4,11 @@
 //   列表 recentUpdate 200、搜索 searchComicsAndAuthors 200、
 //   章节 chaptersByComicId 200、图片 imagesByChapterId 200、
 //   图片文件 /api/image/{kid} 200 image/jpeg
+// 注：GraphQL 要求 document 内操作名与 operationName 完全一致，否则报 no operation with name
 class Komiic extends ComicSource {
     name = "Komiic"
     key = "komiic"
-    version = "1.0.0"
+    version = "1.0.1"
     minAppVersion = "1.0.0"
     url = "https://github.com/xswlsbhhh/venera-comic-sources"
 
@@ -75,14 +76,14 @@ class Komiic extends ComicSource {
             status: "",
             asc: true,
         }
-        const field = kind === "hot" ? "hotComics" : "recentUpdate"
+        const op = kind === "hot" ? "hotComics" : "recentUpdate"
         const data = await this.gql(
-            field,
+            op,
             { pagination: pagination },
-            "query q($pagination: Pagination!) { " + field + "(pagination: $pagination) {" +
+            "query " + op + "($pagination: Pagination!) { " + op + "(pagination: $pagination) {" +
             this.listFields + "} }"
         )
-        const list = data[field] || []
+        const list = data[op] || []
         return {
             comics: list.map((e) => this.toComic(e)),
             // 站点没有给出总页数，返回 null 表示可以继续翻
@@ -108,7 +109,7 @@ class Komiic extends ComicSource {
             const data = await this.gql(
                 "searchComicAndAuthorQuery",
                 { keyword: keyword },
-                "query s($keyword: String!) { searchComicsAndAuthors(keyword: $keyword) { comics {" +
+                "query searchComicAndAuthorQuery($keyword: String!) { searchComicsAndAuthors(keyword: $keyword) { comics {" +
                 this.listFields + "} } }"
             )
             const list = (data.searchComicsAndAuthors && data.searchComicsAndAuthors.comics) || []
@@ -126,7 +127,7 @@ class Komiic extends ComicSource {
             const infoData = await this.gql(
                 "comicByIds",
                 { comicIds: [String(id)] },
-                "query c($comicIds: [ID]!) { comicByIds(comicIds: $comicIds) {" +
+                "query comicByIds($comicIds: [ID]!) { comicByIds(comicIds: $comicIds) {" +
                 this.listFields + "} }"
             )
             const info = (infoData.comicByIds || [])[0]
@@ -135,7 +136,7 @@ class Komiic extends ComicSource {
             const chapterData = await this.gql(
                 "chapterByComicId",
                 { comicId: String(id) },
-                "query ch($comicId: ID!) { chaptersByComicId(comicId: $comicId) { id serial type dateCreated size } }"
+                "query chapterByComicId($comicId: ID!) { chaptersByComicId(comicId: $comicId) { id serial type dateCreated size } }"
             )
             const all = chapterData.chaptersByComicId || []
             const chapters = new Map()
@@ -170,7 +171,7 @@ class Komiic extends ComicSource {
             const data = await this.gql(
                 "imagesByChapterId",
                 { chapterId: String(epId) },
-                "query i($chapterId: ID!) { imagesByChapterId(chapterId: $chapterId) { id kid height width } }"
+                "query imagesByChapterId($chapterId: ID!) { imagesByChapterId(chapterId: $chapterId) { id kid height width } }"
             )
             const imgs = data.imagesByChapterId || []
             if (imgs.length === 0) throw "该章没有图片，可能需要登录或有阅读限制"
