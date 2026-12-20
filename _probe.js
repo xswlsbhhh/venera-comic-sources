@@ -1,0 +1,1 @@
+class Probe extends ComicSource { name="probe" }
