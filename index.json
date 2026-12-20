@@ -1,5 +1,19 @@
 [
   {
+    "name": "W漫画",
+    "fileName": "wmanhua.js",
+    "key": "wmanhua",
+    "version": "1.0.3",
+    "description": "www.wmanhua.com；移植自 handahao666-boop/venera_comic_source v1.0.3，解析逻辑未改；需 Venera >= 1.4.0，本机实测站点可直连"
+  },
+  {
+    "name": "动漫屋",
+    "fileName": "dm5.js",
+    "key": "dm5",
+    "version": "7.0.3",
+    "description": "m.dm5.com / www.dm5.com；移植自上游 v7.0.3，解析逻辑未改；需 Venera >= 1.6.0，本机实测站点可直连"
+  },
+  {
     "name": "漫客栈",
     "fileName": "mkzhan.js",
     "key": "mkzhan",
@@ -12,41 +26,6 @@
     "key": "dongman",
     "version": "1.0.0",
     "description": "官方正版站 www.dongmanmanhua.cn，搜索/日历/详情/目录/读图均为网页公开接口，无需登录、无需签名"
-  },
-  {
-    "name": "Komiic",
-    "fileName": "komiic.js",
-    "key": "komiic",
-    "version": "1.0.1",
-    "description": "komiic.com，GraphQL 公开接口，匿名可用；列表/搜索/详情/目录/图片已国内直连全链实测"
-  },
-  {
-    "name": "再漫画",
-    "fileName": "zaimanhua.js",
-    "key": "zaimanhua",
-    "version": "1.0.1",
-    "description": "www.zaimanhua.com，v4api 匿名可读；更新列表/详情/目录/图片已实测，搜索接口已停用"
-  },
-  {
-    "name": "热辣漫画",
-    "fileName": "hotmanga.js",
-    "key": "hotmanga",
-    "version": "1.0.0",
-    "description": "www.manga2026.com，api.2024manga.com 公开接口，匿名可读；全链已国内直连实测"
-  },
-  {
-    "name": "看漫画",
-    "fileName": "kanman.js",
-    "key": "kanman",
-    "version": "1.0.0",
-    "description": "看漫画（小明太极）m.kanman.com，24 个分类可浏览，详情/目录/读图已实测；站内搜索已下线"
-  },
-  {
-    "name": "知音漫客",
-    "fileName": "zymk.js",
-    "key": "zymk",
-    "version": "1.0.0",
-    "description": "知音漫客（小明太极）m.zymk.cn，23 个分类可浏览，详情/目录/读图已实测；站内搜索已下线"
   },
   {
     "name": "嬉皮漫畫",
@@ -68,5 +47,26 @@
     "key": "mh1234",
     "version": "1.0.0",
     "description": "m.wmh1234.com，热门/最近更新/14 个分类/搜索/详情/目录/读图已全链实测；需 Venera >= 1.6.3"
+  },
+  {
+    "name": "腾讯动漫（正版）",
+    "fileName": "tencent_comic_official.js",
+    "key": "qq_comic_official_v1",
+    "version": "1.0.3",
+    "description": "m.ac.qq.com 官方移动站；移植自上游 v1.0.3；仅返回站点标记可读的章节，不绕过正版付费与阅读权限；需 Venera >= 1.0.0"
+  },
+  {
+    "name": "热辣漫画",
+    "fileName": "hotmanga.js",
+    "key": "hotmanga",
+    "version": "1.0.0",
+    "description": "www.manga2026.com，api.2024manga.com 公开接口，匿名可读；全链已国内直连实测"
+  },
+  {
+    "name": "瓜子漫画",
+    "fileName": "guazi.js",
+    "key": "guazimanhua",
+    "version": "1.0.4",
+    "description": "www.guazimanhua.com；移植自上游 guazi_manhua v1.0.4，解析逻辑未改；需 Venera >= 1.0.0，本机实测站点可直连"
   }
 ]
