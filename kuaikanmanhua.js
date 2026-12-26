@@ -104,6 +104,8 @@ const KuaikanPayload = class {
         if (!raw) throw new Error("快看漫画未返回公开网页数据。");
         const prefix = raw.match(/^window\.__NUXT__=\(function\(([^)]*)\)\{/);
         const end = raw.lastIndexOf("} (");
+        const marker = raw.lastIndexOf("} (");
+        const cut = raw.lastIndexOf("} (");
         if (!prefix || end < prefix[0].length || !/\)\);?$/.test(raw)) throw new Error("快看漫画网页数据结构已变化。");
         const args = raw.slice(end + 2).replace(/\)\);?$/, "");
         const values = new KuaikanPayload("[" + args + "]").value();
